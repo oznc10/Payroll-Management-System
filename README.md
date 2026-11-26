@@ -14,6 +14,42 @@ This project was developed to demonstrate Object-Oriented Programming (OOP) prin
 
 ---
 
+## 🧱 Design
+
+```mermaid
+classDiagram
+    class Payable {
+        <<interface>>
+        +calculatePay() double
+    }
+    class Employee {
+        <<abstract>>
+        -id
+        -name
+        +calculatePay()* double
+    }
+    class FullTimeEmployee
+    class PartTimeEmployee {
+        -hourlyRate
+        -hoursWorked
+    }
+    class Payroll~T extends Employee~ {
+        -List~T~ employees
+        +addEmployee(T)
+        +calculateTotalPayroll() double
+    }
+    Payable <|.. Employee
+    Employee <|-- FullTimeEmployee
+    Employee <|-- PartTimeEmployee
+    Payroll o-- Employee
+```
+
+- **Open for extension:** a new employee type (for example a contractor) only needs a new subclass with its own `calculatePay()`. `Payroll` does not change.
+- **Type safety with generics:** `Payroll<T extends Employee>` accepts only employees, so mistakes are caught at compile time instead of at runtime.
+- **Polymorphism:** `calculateTotalPayroll()` loops over employees and calls `calculatePay()` without knowing each concrete type.
+
+---
+
 ## 🛠️ Implemented Classes and Structures
 
 - `Employee` (Abstract Class)  
